@@ -116,6 +116,13 @@ paths:
                     type: integer
                     format: int64
                     description: ID of the created order.
+          links:
+            self:
+              $ref: '#/components/links/GetOrderById'
+            approve:
+              $ref: '#/components/links/ApproveOrder'
+            reject:
+              $ref: '#/components/links/RejectOrder'
         '400':
           $ref: '#/components/responses/BadRequest'
         '500':
@@ -136,6 +143,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          links:
+            self:
+              $ref: '#/components/links/GetOrderById'
+            approve:
+              $ref: '#/components/links/ApproveOrder'
+            reject:
+              $ref: '#/components/links/RejectOrder'
         '404':
           $ref: '#/components/responses/NotFound'
         '500':
@@ -396,7 +410,31 @@ components:
           examples:
             default:
               $ref: "#/components/examples/InternalError"
-
+  links:
+    GetOrderById:
+      operationId: getOrderById
+      parameters:
+        id: "$response.body#/id"
+      description: >
+        The `id` value returned in the response can be used as the `id` parameter in `GET /orders/{id}`.
+    ApproveOrder:
+      operationId: approveOrder
+      parameters:
+        id: "$response.body#/id"
+      description: >
+        The `id` value returned in the response can be used as the `id` parameter in `PATCH /orders/{id}/approve`.
+    RejectOrder:
+      operationId: rejectOrder
+      parameters:
+        id: "$response.body#/id"
+      description: >
+        The `id` value returned in the response can be used as the `id` parameter in `PATCH /orders/{id}/reject`.
+    ShipOrder:
+      operationId: shipOrder
+      parameters:
+        id: "$response.body#/id"
+      description: >
+        The `id` value returned in the response can be used as the `id` parameter in `PATCH /orders/{id}/ship`.
   examples:
     RichardsonMaturityModel:
       value:
