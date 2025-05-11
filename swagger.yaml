@@ -247,49 +247,129 @@ paths:
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalError'
-    patch:
-      summary: "Partially update an existing order"
-      tags:
-        - "Orders"
-      parameters:
-        - name: "id"
-          in: path
-          required: true
-          description: "ID of the order to update"
-          schema:
-            type: integer
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Order'
-      responses:
-        '200':
-          description: "Order updated"
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Order'
-        '404':
-          description: "Order not found"
-        '400':
-          description: "Invalid request"
-        '500':
-          description: "Internal server error"
-    delete:
-      summary: "Delete an existing order"
+  /orders/{id}/approve:
+    options:
+      summary: "How to approve an order ?"
       tags:
         - "Orders"
       parameters:
         - $ref: '#/components/parameters/orderId'
       responses:
         '204':
-          description: "Order deleted"
+          description: No content
+          headers:
+            Access-Control-Allow-Methods:
+              description: Allowed methods
+              schema:
+                type: string
+    patch:
+      summary: "Approve an order"
+      operationId: approveOrder
+      tags:
+        - "Orders"
+      parameters:
+        - $ref: '#/components/parameters/orderId'
+      responses:
+        '200':
+          description: "Order approved"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          links:
+            ship:
+              $ref: '#/components/links/ShipOrder'
         '403':
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /orders/{id}/reject:
+    options:
+      summary: "How to reject an order ?"
+      tags:
+        - "Orders"
+      parameters:
+        - $ref: '#/components/parameters/orderId'
+      responses:
+        '204':
+          description: No content
+          headers:
+            Access-Control-Allow-Methods:
+              description: Allowed methods
+              schema:
+                type: string
+    patch:
+      summary: "Reject an order"
+      operationId: rejectOrder
+      tags:
+        - "Orders"
+      parameters:
+        - $ref: '#/components/parameters/orderId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  description: "Reason for order reject"
+                  type: string
+      responses:
+        '200':
+          description: "Order approved"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /orders/{id}/ship:
+    options:
+      summary: "How to ship an order ?"
+      tags:
+        - "Orders"
+      parameters:
+        - $ref: '#/components/parameters/orderId'
+      responses:
+        '204':
+          description: No content
+          headers:
+            Access-Control-Allow-Methods:
+              description: Allowed methods
+              schema:
+                type: string
+    patch:
+      summary: "Ship an order"
+      operationId: shipOrder
+      tags:
+        - "Orders"
+      parameters:
+        - $ref: '#/components/parameters/orderId'
+      responses:
+        '200':
+          description: "Order approved"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '500':
           $ref: '#/components/responses/InternalError'
 
