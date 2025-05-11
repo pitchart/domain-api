@@ -12,6 +12,8 @@ servers:
 tags:
   - name: "Products"
     description: "Operations related to products"
+  - name: "Carts"
+    description: "Operations related to carts"
   - name: "Orders"
     description: "Operations related to orders"
 
@@ -56,6 +58,92 @@ paths:
           $ref: '#/components/responses/NotFound'
         '500':
           $ref: '#/components/responses/InternalError'
+  /carts:
+    post:
+      summary: "Create a cart with a list of items"
+      tags:
+        - "Carts"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/requestBodies/Cart'
+      responses:
+        '201':
+          description: "Cart created"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: uuid
+                    description: ID of the created order.
+  /carts/{id}:
+    get:
+      summary: "Retrieve a cart by its ID"
+      operationId: getCartById
+      tags:
+        - "Carts"
+      parameters:
+        - $ref: '#/components/parameters/cartId'
+      responses:
+        '200':
+          description: "Order found"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /carts/{id}/items:
+    post:
+      summary: "Create a cart with a list of items"
+      tags:
+        - "Carts"
+      parameters:
+        - $ref: '#/components/parameters/cartId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/requestBodies/Cart'
+      responses:
+        '201':
+          description: "Cart created"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: uuid
+                    description: ID of the created order.
+  /carts/{id}/checkout:
+    post:
+      summary: "Create an order from a persisted cart"
+      tags:
+        - "Carts"
+      parameters:
+        - $ref: '#/components/parameters/cartId'
+      responses:
+        '201':
+          description: "Cart created"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    format: uuid
+                    description: ID of the created order.
   /orders:
     get:
       summary: "Retrieve the list of orders"
