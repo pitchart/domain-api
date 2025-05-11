@@ -103,7 +103,12 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Order'
+              $ref: '#/components/requestBodies/Cart'
+            examples:
+              tomato:
+                $ref: '#/components/examples/RichardsonMaturityModel'
+              vegetables:
+                $ref: '#/components/examples/OrderAPIPrinciples'
       responses:
         '201':
           description: "Order created"
