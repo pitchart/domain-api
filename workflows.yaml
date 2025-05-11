@@ -1,0 +1,35 @@
+arazzo:
+  version: 1.0.1
+  workflows:
+    - id: order-checkout
+      name: Order Checkout
+      description: Complete flow from retrieving products to placing an order.
+      steps:
+        - operationId: listProducts
+          name: Get Products
+        - operationId: createCart
+          name: Create Cart
+        - operationId: updateCart
+          name: Update Cart
+        - operationId: checkoutCart
+          name: Checkout Cart
+        - operationId: getOrder
+          name: Get Order
+    - id: ship-order
+      name: Ship an Order
+      description: Process for approving and shipping an order.
+      steps:
+        - operationId: getOrder
+          name: Get Order
+        - operationId: approveOrder
+          name: Approve Order
+        - operationId: shipOrder
+          name: Ship Order
+    - id: reject-order
+      name: Reject an Order
+      description: Workflow to reject an order.
+      steps:
+        - operationId: getOrder
+          name: Get Order
+        - operationId: rejectOrder
+          name: Reject Order
