@@ -1,4 +1,3 @@
-![](_docs/img/game-of-tech.jpg)
 # From CRUD to Domain API
 
 ## Install
